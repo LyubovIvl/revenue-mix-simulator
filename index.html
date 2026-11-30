@@ -4,15 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Revenue Mix Simulator</title>
-
-<!-- Chart.js с fallback-проверкой -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-
-<!-- Шрифты: если не загрузятся — сработают системные fallback'и в CSS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
@@ -45,19 +39,14 @@ html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
   --ch-ota:#E8607A;--ch-direct:#3DB88A;--ch-corp:#5BA3D4;--ch-tour:#E8B84B;
 }
 
-/* FALLBACK-ШРИФТЫ: если Google Fonts недоступен — системные */
-body{
-  font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;
-  transition:background .3s,color .3s;
-}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;transition:background .3s,color .3s}
 
-/* HEADER — в embed-режиме не липкий */
+/* HEADER */
 .header{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;height:56px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
 .header-brand{display:flex;align-items:center;gap:12px}
 .header-logo{width:32px;height:32px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center}
 .header-logo svg{width:18px;height:18px;fill:white}
-.header-title{font-family:'DM Serif Display',Georgia,'Times New Roman',serif;font-size:18px;color:var(--text);letter-spacing:-0.01em}
+.header-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);letter-spacing:-0.01em}
 .header-sub{font-size:11px;color:var(--text-muted);font-weight:500;letter-spacing:0.04em;text-transform:uppercase;margin-left:4px}
 .header-controls{display:flex;align-items:center;gap:16px}
 .theme-toggle{width:42px;height:24px;border-radius:12px;background:var(--border);cursor:pointer;border:none;position:relative;transition:background .2s}
@@ -68,17 +57,9 @@ body{
 /* LAYOUT */
 .container{max-width:1320px;margin:0 auto;padding:28px 24px 80px}
 
-/* EMBED-РЕЖИМ: убираем side-nav, header не липкий, компактнее */
-.embed-mode .side-nav{display:none!important}
-.embed-mode .header{position:relative}
-.embed-mode .container{padding:16px 12px 40px}
-.embed-mode .intro-panel{grid-template-columns:1fr;padding:20px 22px;gap:20px}
-.embed-mode .intro-headline{font-size:22px}
-.embed-mode .wm{margin-top:24px}
-
 /* INTRO PANEL */
 .intro-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px 36px;margin-bottom:28px;display:grid;grid-template-columns:1fr 1fr;gap:40px;box-shadow:var(--shadow)}
-.intro-headline{font-family:'DM Serif Display',Georgia,serif;font-size:28px;line-height:1.2;letter-spacing:-0.02em;margin-bottom:12px}
+.intro-headline{font-family:'DM Serif Display',serif;font-size:28px;line-height:1.2;letter-spacing:-0.02em;margin-bottom:12px}
 .intro-headline em{font-style:italic;color:var(--primary)}
 .intro-desc{font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:20px}
 .intro-trains{display:flex;flex-direction:column;gap:8px}
@@ -94,7 +75,7 @@ body{
 
 /* SECTION HEADERS */
 .section-block{margin-bottom:24px}
-.section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .section-num{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--primary);background:var(--primary-bg);padding:3px 9px;border-radius:5px;border:1px solid var(--primary-bg-strong)}
 .section-title-text{font-size:15px;font-weight:700;letter-spacing:-0.01em}
 .section-tag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-faint);padding:3px 8px;border:1px solid var(--border);border-radius:4px}
@@ -108,7 +89,9 @@ body{
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:900px){.grid-2,.grid-3,.grid-4,.intro-panel{grid-template-columns:1fr}}
+.grid-1-2{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+.grid-2-1{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media(max-width:900px){.grid-2,.grid-3,.grid-4,.grid-1-2,.grid-2-1,.intro-panel{grid-template-columns:1fr}}
 
 /* HOTEL CONFIG */
 .config-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
@@ -128,18 +111,9 @@ body{
 .seg-stat strong{color:var(--text);font-weight:600}
 .seg-headers{display:grid;grid-template-columns:120px 1fr 80px 100px 100px 100px;gap:10px;padding:4px 14px;margin-bottom:2px}
 .seg-h{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-faint);text-align:right}
-.seg-h:nth-child(1),.seg-h:nth-child(2){text-align:left}
+.seg-h:nth-child(1){text-align:left}
+.seg-h:nth-child(2){text-align:left}
 .seg-h:nth-child(3){text-align:right}
-
-/* УЗКИЕ ЭКРАНЫ: сжимаем таблицы */
-@media(max-width:700px){
-  .seg-row,.ch-row,.ltv-row,.seg-headers,.ch-headers,.ltv-headers{
-    grid-template-columns:1fr 1fr!important;gap:6px;padding:10px
-  }
-  .seg-row .seg-name,.ch-row .seg-name,.ltv-row .seg-name{grid-column:1/-1}
-  .seg-row input[type=range],.ch-row input[type=range]{grid-column:1/-1}
-  .seg-stat,.seg-pct{text-align:left!important}
-}
 
 /* KPI ROW */
 .kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
@@ -159,7 +133,6 @@ body{
 
 /* DISCOUNT CALC */
 .disc-controls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:900px){.disc-controls{grid-template-columns:1fr}}
 .disc-input-group label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:8px}
 .disc-big{font-family:'DM Mono',monospace;font-size:32px;font-weight:500;color:var(--primary);line-height:1;margin-bottom:6px}
 .disc-input-group input[type=range]{width:100%;accent-color:var(--primary)}
@@ -185,7 +158,7 @@ body{
 
 /* RECOMMENDATION PANEL */
 .rec-panel{background:var(--surface);border:2px solid var(--primary);border-radius:var(--radius);padding:28px 32px;margin-top:8px}
-.rec-headline{font-family:'DM Serif Display',Georgia,serif;font-size:20px;letter-spacing:-0.01em;margin-bottom:6px}
+.rec-headline{font-family:'DM Serif Display',serif;font-size:20px;letter-spacing:-0.01em;margin-bottom:6px}
 .rec-sub{font-size:12px;color:var(--text-muted);margin-bottom:20px}
 .rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
 @media(max-width:900px){.rec-grid{grid-template-columns:1fr}}
@@ -198,7 +171,7 @@ body{
 .rec-action-icon{font-size:14px;flex-shrink:0}
 
 /* CHART WRAP */
-.chart-wrap{position:relative;width:100%;min-height:200px}
+.chart-wrap{position:relative;width:100%}
 .chart-wrap canvas{width:100%!important}
 
 /* TABS */
@@ -233,9 +206,6 @@ body{
 
 /* WATERMARK */
 .wm{text-align:center;font-size:11px;color:var(--text-faint);margin-top:60px;font-family:'DM Mono',monospace}
-
-/* Если Chart.js не загрузился */
-.chart-error{padding:20px;text-align:center;font-size:12px;color:var(--rose);background:var(--rose-bg);border-radius:8px;border:1px dashed var(--rose)}
 </style>
 </head>
 <body>
@@ -375,4 +345,819 @@ body{
     <div class="kpi">
       <div class="kpi-label">Доход/мес. (руб.)</div>
       <div class="kpi-val" id="kpiMonthly">—</div>
-      <div class="kpi-delta kpi-neutral" id="kpiMonthlyNote">номерной фонд</
+      <div class="kpi-delta kpi-neutral" id="kpiMonthlyNote">номерной фонд</div>
+    </div>
+  </div>
+
+  <!-- BLOCK 2: SEGMENTS -->
+  <section id="segments" class="section-block">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title-text">Бизнес-микс: чистая доходность сегментов</span>
+      <span class="section-tag">Бизнес-микс</span>
+    </div>
+    <div class="section-insight">
+      <strong>Что тренируем:</strong> высокий ADR ≠ высокая доходность. Чистая доходность = ADR × (1 − затраты на привлечение − операционные + доп. доходы). Меняйте доли сегментов и следите за рейтингом. Сумма долей должна быть 100%.
+    </div>
+
+    <div class="card">
+      <div class="seg-headers">
+        <div class="seg-h">Сегмент</div>
+        <div class="seg-h">Доля в миксе</div>
+        <div class="seg-h">%</div>
+        <div class="seg-h">ADR сегм. <span class="tip" data-tip="ADR этого сегмента = базовый ADR × коэф. сегмента">?</span></div>
+        <div class="seg-h">Доп. доходы <span class="tip" data-tip="% от ADR сегмента: F&B, SPA, конференц-услуги">?</span></div>
+        <div class="seg-h">Чистая доходность <span class="tip" data-tip="ADR × (1 − привлечение − операционные + доп. доходы)">?</span></div>
+      </div>
+
+      <div class="seg-row" id="segRowCorp">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--seg-corp)"></span>Корпоративный</div>
+        <input type="range" class="seg-slider" id="slSegCorp" min="0" max="80" value="30" step="1" oninput="clampSegs('corp');update()">
+        <div class="seg-pct" id="pctCorp">30%</div>
+        <div class="seg-stat" id="adrCorp">—</div>
+        <div class="seg-stat">+35% <span class="tip" data-tip="Корпоративный: доп. доходы +35% — F&B и сервисы">?</span></div>
+        <div class="seg-stat bold" id="netCorp">—</div>
+      </div>
+      <div class="seg-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--seg-ind)"></span>Инд. бизнес</div>
+        <input type="range" class="seg-slider" id="slSegInd" min="0" max="80" value="28" step="1" oninput="clampSegs('ind');update()">
+        <div class="seg-pct" id="pctInd">28%</div>
+        <div class="seg-stat" id="adrInd">—</div>
+        <div class="seg-stat">+25% <span class="tip" data-tip="Инд. бизнес: доп. доходы +25% — ресторан, парковка">?</span></div>
+        <div class="seg-stat bold" id="netInd">—</div>
+      </div>
+      <div class="seg-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--seg-mice)"></span>MICE</div>
+        <input type="range" class="seg-slider" id="slSegMice" min="0" max="60" value="22" step="1" oninput="clampSegs('mice');update()">
+        <div class="seg-pct" id="pctMice">22%</div>
+        <div class="seg-stat" id="adrMice">—</div>
+        <div class="seg-stat">+45% <span class="tip" data-tip="MICE: доп. доходы +45% — конференц-залы, F&B, техника">?</span></div>
+        <div class="seg-stat bold" id="netMice">—</div>
+      </div>
+      <div class="seg-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--seg-tour)"></span>Туристы</div>
+        <input type="range" class="seg-slider" id="slSegTour" min="0" max="60" value="20" step="1" oninput="clampSegs('tour');update()">
+        <div class="seg-pct" id="pctTour">20%</div>
+        <div class="seg-stat" id="adrTour">—</div>
+        <div class="seg-stat">+15% <span class="tip" data-tip="Туристы: доп. доходы +15% — SPA, экскурсии">?</span></div>
+        <div class="seg-stat bold" id="netTour">—</div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:8px 14px;background:var(--surface-2);border-radius:7px">
+        <span style="font-size:12px;color:var(--text-muted)">Сумма долей</span>
+        <span class="mono bold" id="segTotal" style="font-size:14px">100%</span>
+      </div>
+
+      <div class="grid-2 mt-12">
+        <div>
+          <div class="card-label">Доходность по сегментам</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="segChart"></canvas></div>
+        </div>
+        <div>
+          <div class="card-label">Рейтинг чистой доходности</div>
+          <div id="segRanking" class="gap-col mt-8"></div>
+          <div class="insight green mt-12" id="segInsight">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK 3: CHANNELS -->
+  <section id="channels" class="section-block">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title-text">Микс каналов: полная стоимость каждого бронирования</span>
+      <span class="section-tag">Каналы продаж</span>
+    </div>
+    <div class="section-insight">
+      <strong>Что тренируем:</strong> OTA даёт объём, но комиссия 18% + операционные = реальный чистый ADR 8 000–9 000 руб. Прямой канал дешевле при правильном развитии. Сдвиньте 10% с OTA на прямые — увидите прирост.
+    </div>
+    <div class="card">
+      <div class="ch-headers">
+        <div class="seg-h">Канал</div>
+        <div class="seg-h">Доля</div>
+        <div class="seg-h">%</div>
+        <div class="seg-h">Комиссия <span class="tip" data-tip="Полная стоимость = комиссия + операционные затраты на обработку">?</span></div>
+        <div class="seg-h">Чистый ADR</div>
+        <div class="seg-h">Вклад в RevPAR</div>
+      </div>
+      <div class="ch-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--ch-ota)"></span>OTA</div>
+        <input type="range" class="seg-slider" id="slChOta" min="0" max="80" value="34" step="1" oninput="clampChs('ota');update()">
+        <div class="seg-pct" id="pctChOta">34%</div>
+        <div class="seg-stat">18% + 2% <span class="tip" data-tip="Booking/Ozon: комиссия 18% + операционные затраты ~2%">?</span></div>
+        <div class="seg-stat bold" id="netChOta">—</div>
+        <div class="seg-stat" id="revparChOta">—</div>
+      </div>
+      <div class="ch-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--ch-direct)"></span>Прямые</div>
+        <input type="range" class="seg-slider" id="slChDirect" min="0" max="80" value="31" step="1" oninput="clampChs('direct');update()">
+        <div class="seg-pct" id="pctChDirect">31%</div>
+        <div class="seg-stat">7% + 3% <span class="tip" data-tip="Сайт: маркетинг 5% + движок бронирования 2% + программа лояльности 3%">?</span></div>
+        <div class="seg-stat bold" id="netChDirect">—</div>
+        <div class="seg-stat" id="revparChDirect">—</div>
+      </div>
+      <div class="ch-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--ch-corp)"></span>Корпоративные</div>
+        <input type="range" class="seg-slider" id="slChCorp" min="0" max="60" value="30" step="1" oninput="clampChs('corp');update()">
+        <div class="seg-pct" id="pctChCorp">30%</div>
+        <div class="seg-stat">5% <span class="tip" data-tip="Прямые корпоративные контракты: комиссия только на привлечение">?</span></div>
+        <div class="seg-stat bold" id="netChCorp">—</div>
+        <div class="seg-stat" id="revparChCorp">—</div>
+      </div>
+      <div class="ch-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--ch-tour)"></span>Туроператоры</div>
+        <input type="range" class="seg-slider" id="slChTour" min="0" max="30" value="5" step="1" oninput="clampChs('tour');update()">
+        <div class="seg-pct" id="pctChTour">5%</div>
+        <div class="seg-stat">10% + 2% <span class="tip" data-tip="Туроператоры: комиссия 10% + операционные 2%">?</span></div>
+        <div class="seg-stat bold" id="netChTour">—</div>
+        <div class="seg-stat" id="revparChTour">—</div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:8px 14px;background:var(--surface-2);border-radius:7px">
+        <span style="font-size:12px;color:var(--text-muted)">Сумма долей каналов</span>
+        <span class="mono bold" id="chTotal" style="font-size:14px">100%</span>
+      </div>
+
+      <div class="grid-2 mt-12">
+        <div>
+          <div class="card-label">Чистый ADR по каналам</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="chChart"></canvas></div>
+        </div>
+        <div>
+          <div class="card-label">Эффект пересборки микса</div>
+          <div id="chEffect" class="gap-col mt-8"></div>
+          <div class="insight green mt-12" id="chInsight">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK 4: DISCOUNT -->
+  <section id="discount" class="section-block">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title-text">Анализ скидки: точка безубыточности</span>
+      <span class="section-tag">Ценообразование</span>
+    </div>
+    <div class="section-insight">
+      <strong>Что тренируем:</strong> скидка снижает ADR — RevPAR падает. Чтобы вернуть прежний RevPAR, нужен прирост загрузки. Симулятор рассчитывает, достижим ли он на вашем рынке.
+    </div>
+    <div class="card">
+      <div class="disc-controls">
+        <div class="gap-col">
+          <div class="disc-input-group">
+            <label>Размер скидки</label>
+            <div class="disc-big" id="discVal">15%</div>
+            <input type="range" id="slDisc" min="5" max="40" value="15" step="1" oninput="update()">
+          </div>
+          <div class="disc-input-group">
+            <label>Текущая загрузка (%)</label>
+            <div class="disc-big" id="discOccVal">75%</div>
+            <input type="range" id="slDiscOcc" min="20" max="95" value="75" step="1" oninput="update()">
+          </div>
+          <div class="disc-input-group">
+            <label>Переменные затраты на номер (руб.)</label>
+            <div class="disc-big" id="discVarVal">1 500</div>
+            <input type="range" id="slDiscVar" min="500" max="5000" value="1500" step="100" oninput="update()">
+          </div>
+        </div>
+        <div class="disc-result">
+          <div class="disc-result-headline">Расчёт точки безубыточности</div>
+          <div class="disc-metric">
+            <span>Текущий RevPAR</span>
+            <span class="disc-metric-val" id="drCurrentRevpar">—</span>
+          </div>
+          <div class="disc-metric">
+            <span>Новый ADR после скидки</span>
+            <span class="disc-metric-val" id="drNewAdr">—</span>
+          </div>
+          <div class="disc-metric">
+            <span>Нужная загрузка для безубытка</span>
+            <span class="disc-metric-val bold" id="drNeedOcc">—</span>
+          </div>
+          <div class="disc-metric">
+            <span>Прирост загрузки (п.п.)</span>
+            <span class="disc-metric-val bold" id="drNeedGrowth">—</span>
+          </div>
+          <div class="disc-metric">
+            <span>Маржинальный вклад 1 доп. номера</span>
+            <span class="disc-metric-val" id="drMarginal">—</span>
+          </div>
+          <div style="margin-top:14px">
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px">Реалистичность прироста</div>
+            <div class="verdict-bar"><div class="verdict-fill" id="drFeasBar"></div></div>
+          </div>
+          <div class="insight mt-12" id="drVerdict">—</div>
+        </div>
+      </div>
+      <div style="margin-top:20px">
+        <div class="card-label">RevPAR при разных уровнях загрузки со скидкой vs. без</div>
+        <div class="chart-wrap" style="height:200px"><canvas id="discChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK 5: LTV -->
+  <section id="ltv" class="section-block">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title-text">LTV каналов: долгосрочная ценность клиента</span>
+      <span class="section-tag">Долгосрочная ценность</span>
+    </div>
+    <div class="section-insight">
+      <strong>Что тренируем:</strong> LTV/CAC показывает, сколько долгосрочного дохода приносит каждый рубль, вложенный в привлечение. OTA с долей 34% даёт LTV/CAC &lt;4x, корпоративный — &gt;700x. Это аргумент для инвестиционного решения.
+    </div>
+    <div class="card">
+      <div class="ltv-headers">
+        <div class="seg-h">Канал</div>
+        <div class="seg-h">ADR канала <span class="tip" data-tip="Средний ADR гостей, пришедших через этот канал">?</span></div>
+        <div class="seg-h">Коэф. удерж. <span class="tip" data-tip="Доля гостей, которые возвращаются в следующем году">?</span></div>
+        <div class="seg-h">Частота <span class="tip" data-tip="Среднее число бронирований в год от одного гостя канала">?</span></div>
+        <div class="seg-h">LTV (руб.) <span class="tip" data-tip="LTV = (ADR + доп.доходы) × частота × 2 года × коэф.удержания">?</span></div>
+        <div class="seg-h">LTV / CAC <span class="tip" data-tip="Сколько рублей LTV приносит 1 рубль затрат на привлечение">?</span></div>
+      </div>
+      <div class="ltv-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--ch-ota)"></span>OTA</div>
+        <div class="seg-stat" id="ltvAdrOta">—</div>
+        <div class="seg-stat">25%</div>
+        <div class="seg-stat">1,8 / год</div>
+        <div class="seg-stat bold" id="ltvOta">—</div>
+        <div class="seg-stat bold text-rose" id="ltvcacOta">—</div>
+      </div>
+      <div class="ltv-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--ch-direct)"></span>Прямые</div>
+        <div class="seg-stat" id="ltvAdrDirect">—</div>
+        <div class="seg-stat">65%</div>
+        <div class="seg-stat">3,2 / год</div>
+        <div class="seg-stat bold" id="ltvDirect">—</div>
+        <div class="seg-stat bold text-primary" id="ltvcacDirect">—</div>
+      </div>
+      <div class="ltv-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--ch-corp)"></span>Корпоративные</div>
+        <div class="seg-stat" id="ltvAdrCorp">—</div>
+        <div class="seg-stat">85%</div>
+        <div class="seg-stat">12,5 / год</div>
+        <div class="seg-stat bold" id="ltvCorp">—</div>
+        <div class="seg-stat bold text-primary" id="ltvcacCorp">—</div>
+      </div>
+      <div class="ltv-row">
+        <div class="seg-name"><span class="seg-dot" style="background:var(--ch-tour)"></span>Туроператоры</div>
+        <div class="seg-stat" id="ltvAdrTour">—</div>
+        <div class="seg-stat">40%</div>
+        <div class="seg-stat">2,4 / год</div>
+        <div class="seg-stat bold" id="ltvTour">—</div>
+        <div class="seg-stat bold" id="ltvcacTour">—</div>
+      </div>
+
+      <div class="grid-2 mt-12">
+        <div>
+          <div class="card-label">LTV по каналам (руб.)</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="ltvChart"></canvas></div>
+        </div>
+        <div>
+          <div class="card-label">LTV / CAC — эффективность привлечения</div>
+          <div class="chart-wrap" style="height:200px"><canvas id="ltvcacChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK 6: RECOMMENDATIONS -->
+  <section id="result" class="section-block">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title-text">Рекомендации по текущему миксу</span>
+      <span class="section-tag">Итог</span>
+    </div>
+    <div class="rec-panel">
+      <div class="rec-headline" id="recHeadline">Анализируем ваш микс…</div>
+      <div class="rec-sub" id="recSub">Измените параметры выше — рекомендации обновятся автоматически</div>
+      <div class="rec-grid">
+        <div class="rec-card">
+          <div class="rec-card-label">RevPAR</div>
+          <div class="rec-card-val text-primary mono" id="recRevpar">—</div>
+          <div class="rec-card-note" id="recRevparNote">—</div>
+        </div>
+        <div class="rec-card">
+          <div class="rec-card-label">Чистый ADR (после всех вычетов)</div>
+          <div class="rec-card-val mono" id="recNetAdr">—</div>
+          <div class="rec-card-note" id="recNetAdrNote">—</div>
+        </div>
+        <div class="rec-card">
+          <div class="rec-card-label">Потенциал оптимизации</div>
+          <div class="rec-card-val text-gold mono" id="recPotential">—</div>
+          <div class="rec-card-note" id="recPotentialNote">—</div>
+        </div>
+      </div>
+      <div class="rec-actions" id="recActions">
+        <div class="rec-action"><span class="rec-action-icon">⟳</span>Пересчитываем…</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wm">Revenue Mix Simulator · Revenue Management Course</div>
+</div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+const SEG = {
+  corp: { adrMult: 0.85, attract: 0.05, opex: 0.30, extra: 0.35, label: 'Корпоративный', color: 'var(--seg-corp)' },
+  ind:  { adrMult: 1.17, attract: 0.12, opex: 0.30, extra: 0.25, label: 'Инд. бизнес',    color: 'var(--seg-ind)' },
+  mice: { adrMult: 0.76, attract: 0.08, opex: 0.40, extra: 0.45, label: 'MICE',            color: 'var(--seg-mice)' },
+  tour: { adrMult: 0.70, attract: 0.15, opex: 0.35, extra: 0.15, label: 'Туристы',         color: 'var(--seg-tour)' }
+};
+const CH = {
+  ota:    { cac: 0.20, label: 'OTA',            color: 'var(--ch-ota)',    adrMult: 0.96, extra: 0.20, retain: 0.25, freq: 1.8  },
+  direct: { cac: 0.10, label: 'Прямые',         color: 'var(--ch-direct)', adrMult: 1.00, extra: 0.25, retain: 0.65, freq: 3.2  },
+  corp:   { cac: 0.05, label: 'Корпоративные',  color: 'var(--ch-corp)',   adrMult: 0.85, extra: 0.35, retain: 0.85, freq: 12.5 },
+  tour:   { cac: 0.12, label: 'Туроператоры',   color: 'var(--ch-tour)',   adrMult: 0.93, extra: 0.15, retain: 0.40, freq: 2.4  }
+};
+
+let charts = {};
+let prevNetAdr = null;
+let prevRevpar = null;
+
+// ============================================================
+// HELPERS
+// ============================================================
+function fmt(n){ return Math.round(n).toLocaleString('ru-RU') }
+function fmtPct(n){ return (Math.round(n*10)/10) + '%' }
+function getVal(id){ return parseInt(document.getElementById(id).value) }
+function setText(id, val){ const el = document.getElementById(id); if(el) el.textContent = val }
+function setHTML(id, val){ const el = document.getElementById(id); if(el) el.innerHTML = val }
+function getCSS(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim() }
+
+function segNet(key, baseAdr){
+  const s = SEG[key];
+  const segAdr = baseAdr * s.adrMult;
+  return segAdr * (1 - s.attract - s.opex + s.extra);
+}
+function chNetAdr(key, baseAdr){
+  return baseAdr * CH[key].adrMult * (1 - CH[key].cac);
+}
+function ltv(key, baseAdr){
+  const c = CH[key];
+  const adrWithExtra = baseAdr * c.adrMult * (1 + c.extra);
+  return adrWithExtra * c.freq * 2 * c.retain;
+}
+function ltvCac(key, baseAdr){
+  const l = ltv(key, baseAdr);
+  const cac = baseAdr * CH[key].adrMult * CH[key].cac;
+  return cac > 0 ? l / cac : 0;
+}
+
+// ============================================================
+// SEGMENT CLAMPING
+// ============================================================
+function clampSegs(changed){
+  const keys = ['corp','ind','mice','tour'];
+  const ids = {corp:'slSegCorp',ind:'slSegInd',mice:'slSegMice',tour:'slSegTour'};
+  const total = keys.reduce((s,k) => s + getVal(ids[k]), 0);
+  if(total > 100){
+    const excess = total - 100;
+    keys.filter(k => k !== changed).forEach(k => {
+      const el = document.getElementById(ids[k]);
+      el.value = Math.max(0, getVal(ids[k]) - excess / 3);
+    });
+  }
+}
+function clampChs(changed){
+  const keys = ['ota','direct','corp','tour'];
+  const ids = {ota:'slChOta',direct:'slChDirect',corp:'slChCorp',tour:'slChTour'};
+  const total = keys.reduce((s,k) => s + getVal(ids[k]), 0);
+  if(total > 100){
+    const excess = total - 100;
+    keys.filter(k => k !== changed).forEach(k => {
+      const el = document.getElementById(ids[k]);
+      el.value = Math.max(0, getVal(ids[k]) - excess / 3);
+    });
+  }
+}
+
+// ============================================================
+// CHART HELPERS
+// ============================================================
+function destroyChart(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
+function baseChartOpts(){ return {
+  responsive: true, maintainAspectRatio: false,
+  plugins:{
+    legend:{position:'bottom',labels:{color:getCSS('--text-muted'),boxWidth:10,padding:12,font:{family:'Manrope',size:11}}},
+    tooltip:{backgroundColor:getCSS('--surface'),titleColor:getCSS('--text'),bodyColor:getCSS('--text-muted'),borderColor:getCSS('--border'),borderWidth:1,cornerRadius:8,padding:10}
+  }
+}; }
+
+// ============================================================
+// MAIN UPDATE
+// ============================================================
+function update(){
+  const rooms = getVal('slRooms');
+  const baseAdr = getVal('slAdr');
+  const occ = getVal('slOcc') / 100;
+  const stars = getVal('slStars');
+
+  // Hotel config display
+  setText('valRooms', rooms);
+  setText('valAdr', fmt(baseAdr));
+  setText('valOcc', getVal('slOcc'));
+  setText('valStars', stars + ' ★');
+
+  // Segment percentages
+  const segPcts = {
+    corp: getVal('slSegCorp'),
+    ind:  getVal('slSegInd'),
+    mice: getVal('slSegMice'),
+    tour: getVal('slSegTour')
+  };
+  const segSum = Object.values(segPcts).reduce((a,b)=>a+b,0);
+  setText('segTotal', segSum + '%');
+  document.getElementById('segTotal').style.color = Math.abs(segSum - 100) > 1 ? 'var(--rose)' : 'var(--primary)';
+
+  // Channel percentages
+  const chPcts = {
+    ota: getVal('slChOta'), direct: getVal('slChDirect'),
+    corp: getVal('slChCorp'), tour: getVal('slChTour')
+  };
+  const chSum = Object.values(chPcts).reduce((a,b)=>a+b,0);
+  setText('chTotal', chSum + '%');
+  document.getElementById('chTotal').style.color = Math.abs(chSum - 100) > 1 ? 'var(--rose)' : 'var(--primary)';
+
+  // Segment calculations
+  const nets = {};
+  ['corp','ind','mice','tour'].forEach(k => {
+    const segAdr = baseAdr * SEG[k].adrMult;
+    nets[k] = segNet(k, baseAdr);
+    setText('pct' + k.charAt(0).toUpperCase()+k.slice(1), segPcts[k] + '%');
+    setText('adr' + k.charAt(0).toUpperCase()+k.slice(1), fmt(segAdr) + ' руб.');
+    setText('net' + k.charAt(0).toUpperCase()+k.slice(1), fmt(nets[k]) + ' руб.');
+  });
+
+  // Weighted avg net ADR from segments
+  const segNetAdr = segSum > 0
+    ? Object.keys(segPcts).reduce((s,k) => s + nets[k] * segPcts[k] / segSum, 0)
+    : Object.values(nets).reduce((a,b)=>a+b,0)/4;
+
+  // Segment ranking
+  const segRanked = Object.entries(nets).sort((a,b)=>b[1]-a[1]);
+  const rankColors = {corp:'seg-corp',ind:'seg-ind',mice:'seg-mice',tour:'seg-tour'};
+  const rankHTML = segRanked.map(([k,v],i) =>
+    `<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:var(--surface-2);border-radius:6px;border-left:3px solid var(--${rankColors[k]})">
+      <span style="font-size:12px;font-weight:600">${i+1}. ${SEG[k].label}</span>
+      <span class="mono bold" style="color:var(--${rankColors[k]})">${fmt(v)} руб.</span>
+    </div>`
+  ).join('');
+  setHTML('segRanking', rankHTML);
+
+  const topSeg = segRanked[0];
+  const botSeg = segRanked[segRanked.length-1];
+  const diff = topSeg[1] - botSeg[1];
+  let segInsightText = '';
+  if(diff > 2000){
+    segInsightText = `<strong>${SEG[topSeg[0]].label}</strong> выгоднее <strong>${SEG[botSeg[0]].label}</strong> на <strong>${fmt(diff)} руб.</strong> с гостя — несмотря на то, что ADR может быть ниже. Доп. доходы и затраты на привлечение решают.`;
+  } else {
+    segInsightText = `Сегменты близки по доходности. Небольшая разница означает высокую гибкость — можно наращивать любой без существенных потерь.`;
+  }
+  setHTML('segInsight', segInsightText);
+
+  // Channel calculations
+  const chNets = {};
+  const revparByChannel = {};
+  ['ota','direct','corp','tour'].forEach(k => {
+    chNets[k] = chNetAdr(k, baseAdr);
+    revparByChannel[k] = chNets[k] * occ * (chPcts[k]/100);
+    setText('pctCh' + k.charAt(0).toUpperCase()+k.slice(1), chPcts[k] + '%');
+    setText('netCh' + k.charAt(0).toUpperCase()+k.slice(1), fmt(chNets[k]) + ' руб.');
+    setText('revparCh' + k.charAt(0).toUpperCase()+k.slice(1), fmt(revparByChannel[k]) + ' руб.');
+  });
+
+  const chNetAdrWeighted = chSum > 0
+    ? Object.keys(chPcts).reduce((s,k) => s + chNets[k] * chPcts[k] / chSum, 0)
+    : Object.values(chNets).reduce((a,b)=>a+b,0)/4;
+
+  const revpar = chNetAdrWeighted * occ;
+
+  // Channel effect display
+  const saving = chNets['direct'] - chNets['ota'];
+  const potentialGain = saving * occ * rooms * 30 * (chPcts['ota']/100) * 0.1;
+  const chEffectHTML = [
+    `<div style="font-size:12px;padding:8px 10px;background:var(--surface-2);border-radius:6px">
+      <span style="color:var(--text-muted)">Разница чистого ADR прямые vs OTA</span>
+      <span class="mono bold" style="float:right;color:var(--primary)">+${fmt(saving)} руб.</span>
+    </div>`,
+    `<div style="font-size:12px;padding:8px 10px;background:var(--surface-2);border-radius:6px">
+      <span style="color:var(--text-muted)">Потенциал при −10% OTA → прямые</span>
+      <span class="mono bold" style="float:right;color:var(--gold)">+${fmt(potentialGain)} руб./мес.</span>
+    </div>`,
+    `<div style="font-size:12px;padding:8px 10px;background:var(--surface-2);border-radius:6px">
+      <span style="color:var(--text-muted)">LTV корп. / LTV OTA</span>
+      <span class="mono bold" style="float:right;color:var(--primary)">${Math.round(ltv('corp',baseAdr)/ltv('ota',baseAdr))}x</span>
+    </div>`
+  ].join('');
+  setHTML('chEffect', chEffectHTML);
+
+  let chInsightText = '';
+  if(chPcts['ota'] > 40){
+    chInsightText = `<strong>OTA занимает ${chPcts['ota']}%</strong> — высокая зависимость. Комиссия ${fmt(baseAdr*0.20)} руб. на бронь. Даже перевод 5% в прямые даст +${fmt(saving*occ*rooms*30*0.05)} руб./мес.`;
+  } else if(chPcts['corp'] < 20){
+    chInsightText = `Корпоративный канал недоиспользован — всего ${chPcts['corp']}%. LTV корпоративного клиента в ${Math.round(ltv('corp',baseAdr)/ltv('ota',baseAdr))}x выше OTA при CAC в 4 раза ниже.`;
+  } else {
+    chInsightText = `Микс каналов сбалансирован. OTA: ${chPcts['ota']}%, прямые: ${chPcts['direct']}%, корпоративные: ${chPcts['corp']}%.`;
+  }
+  setHTML('chInsight', chInsightText);
+
+  // Discount block
+  const disc = getVal('slDisc') / 100;
+  const discOcc = getVal('slDiscOcc') / 100;
+  const discVar = getVal('slDiscVar');
+  setText('discVal', Math.round(disc*100) + '%');
+  setText('discOccVal', Math.round(discOcc*100) + '%');
+  setText('discVarVal', fmt(discVar));
+
+  const curRevpar = baseAdr * discOcc;
+  const newAdr = baseAdr * (1 - disc);
+  const needOcc = curRevpar / newAdr;
+  const needGrowth = needOcc - discOcc;
+  const marginal = newAdr - discVar;
+
+  setText('drCurrentRevpar', fmt(curRevpar) + ' руб.');
+  setText('drNewAdr', fmt(newAdr) + ' руб.');
+  setText('drNeedOcc', fmtPct(needOcc*100));
+  setText('drNeedGrowth', (needGrowth > 0 ? '+' : '') + fmtPct(needGrowth*100));
+  setText('drMarginal', fmt(marginal) + ' руб.');
+
+  const feasibility = needOcc <= 1 ? Math.max(0, Math.min(100, 100 - needGrowth * 500)) : 0;
+  const feasBar = document.getElementById('drFeasBar');
+  if(feasBar){
+    feasBar.style.width = feasibility + '%';
+    feasBar.style.background = feasibility > 60 ? 'var(--primary)' : feasibility > 30 ? 'var(--gold)' : 'var(--rose)';
+  }
+
+  let drVerdictText = '', drVerdictClass = '';
+  if(needOcc > 1){
+    drVerdictText = `Скидка ${Math.round(disc*100)}% математически нереализуема: даже при 100% загрузке RevPAR не восстановится. Снижение ADR слишком велико.`;
+    drVerdictClass = 'rose';
+  } else if(needGrowth > 0.20){
+    drVerdictText = `Для окупаемости нужен прирост загрузки +${fmtPct(needGrowth*100)}. В большинстве рынков это нереалистично за один сезон. Рассмотрите скидку меньшего размера.`;
+    drVerdictClass = 'rose';
+  } else if(needGrowth > 0.10){
+    drVerdictText = `Прирост +${fmtPct(needGrowth*100)} возможен при агрессивном маркетинге. Оцените реалистичность для вашего рынка перед запуском акции.`;
+    drVerdictClass = 'gold';
+  } else {
+    drVerdictText = `Прирост +${fmtPct(needGrowth*100)} достижим. Скидка ${Math.round(disc*100)}% при текущей загрузке экономически обоснована. Контролируйте pickup.`;
+    drVerdictClass = 'green';
+  }
+  const drVerdictEl = document.getElementById('drVerdict');
+  if(drVerdictEl){ drVerdictEl.className = 'insight mt-12 ' + drVerdictClass; drVerdictEl.textContent = drVerdictText; }
+
+  // LTV
+  ['ota','direct','corp','tour'].forEach(k => {
+    const chAdr = baseAdr * CH[k].adrMult;
+    const l = ltv(k, baseAdr);
+    const lc = ltvCac(k, baseAdr);
+    const capK = k.charAt(0).toUpperCase()+k.slice(1);
+    setText('ltvAdr'+capK, fmt(chAdr) + ' руб.');
+    setText('ltv'+capK, fmt(l) + ' руб.');
+    setText('ltvcac'+capK, Math.round(lc) + 'x');
+  });
+
+  // KPIs
+  const netAdr = (segNetAdr + chNetAdrWeighted) / 2;
+  const monthly = revpar * rooms * 30;
+
+  const bestSegKey = segRanked[0][0];
+  const bestChKey = Object.entries(CH).sort((a,b) => ltvCac(b[0],baseAdr) - ltvCac(a[0],baseAdr))[0][0];
+
+  setText('kpiRevpar', fmt(revpar) + ' ₽');
+  setText('kpiNetAdr', fmt(netAdr) + ' ₽');
+  setText('kpiBestSeg', SEG[bestSegKey].label);
+  setText('kpiBestSegVal', fmt(nets[bestSegKey]) + ' руб. чистыми');
+  setText('kpiBestCh', CH[bestChKey].label);
+  setText('kpiBestChVal', Math.round(ltvCac(bestChKey,baseAdr)) + 'x LTV/CAC');
+  setText('kpiMonthly', fmt(monthly) + ' ₽');
+
+  // Delta indicators
+  if(prevRevpar !== null){
+    const rd = revpar - prevRevpar;
+    const rdEl = document.getElementById('kpiRevparDelta');
+    if(rdEl){
+      rdEl.textContent = (rd >= 0 ? '+' : '') + fmt(rd) + ' ₽';
+      rdEl.className = 'kpi-delta ' + (rd > 0 ? 'kpi-up' : rd < 0 ? 'kpi-down' : 'kpi-neutral');
+    }
+  }
+  if(prevNetAdr !== null){
+    const nd = netAdr - prevNetAdr;
+    const ndEl = document.getElementById('kpiNetAdrDelta');
+    if(ndEl){
+      ndEl.textContent = (nd >= 0 ? '+' : '') + fmt(nd) + ' ₽';
+      ndEl.className = 'kpi-delta ' + (nd > 0 ? 'kpi-up' : nd < 0 ? 'kpi-down' : 'kpi-neutral');
+    }
+  }
+  prevRevpar = revpar; prevNetAdr = netAdr;
+
+  // Recommendations
+  updateRecs(revpar, netAdr, monthly, nets, chNets, chPcts, segPcts, baseAdr, occ, stars, saving);
+
+  // Charts
+  updateSegChart(nets, segPcts);
+  updateChChart(chNets, chPcts);
+  updateDiscChart(baseAdr, disc, discOcc);
+  updateLtvChart(baseAdr);
+}
+
+// ============================================================
+// CHARTS
+// ============================================================
+function updateSegChart(nets, pcts){
+  destroyChart('seg');
+  const ctx = document.getElementById('segChart');
+  if(!ctx) return;
+  const keys = ['corp','ind','mice','tour'];
+  const labels = keys.map(k => SEG[k].label);
+  const data = keys.map(k => Math.round(nets[k]));
+  const colors = keys.map(k => getCSS('--seg-'+k));
+
+  charts['seg'] = new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets: [{ label: 'Чистая доходность (руб.)', data, backgroundColor: colors.map(c=>c+'CC'), borderColor: colors, borderWidth: 2, borderRadius: 6 }] },
+    options: { ...baseChartOpts(), scales: {
+      x: { grid: { display: false }, ticks: { color: getCSS('--text-muted'), font: { family: 'Manrope', size: 10 } } },
+      y: { grid: { color: getCSS('--divider') }, ticks: { color: getCSS('--text-muted'), font: { family: 'DM Mono', size: 10 }, callback: v => fmt(v) + ' ₽' } }
+    }, plugins: { ...baseChartOpts().plugins, legend: { display: false } } }
+  });
+}
+
+function updateChChart(chNets, pcts){
+  destroyChart('ch');
+  const ctx = document.getElementById('chChart');
+  if(!ctx) return;
+  const keys = ['ota','direct','corp','tour'];
+  const labels = keys.map(k => CH[k].label);
+  const data = keys.map(k => Math.round(chNets[k]));
+  const colors = keys.map(k => getCSS('--ch-'+k));
+
+  charts['ch'] = new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets: [{ label: 'Чистый ADR (руб.)', data, backgroundColor: colors.map(c=>c+'BB'), borderColor: colors, borderWidth: 2, borderRadius: 6 }] },
+    options: { ...baseChartOpts(), scales: {
+      x: { grid: { display: false }, ticks: { color: getCSS('--text-muted'), font: { family: 'Manrope', size: 10 } } },
+      y: { grid: { color: getCSS('--divider') }, ticks: { color: getCSS('--text-muted'), font: { family: 'DM Mono', size: 10 }, callback: v => fmt(v) + ' ₽' } }
+    }, plugins: { ...baseChartOpts().plugins, legend: { display: false } } }
+  });
+}
+
+function updateDiscChart(baseAdr, disc, curOcc){
+  destroyChart('disc');
+  const ctx = document.getElementById('discChart');
+  if(!ctx) return;
+  const newAdr = baseAdr * (1 - disc);
+  const labels = [40,50,60,70,80,90,100].map(v => v + '%');
+  const baseline = [40,50,60,70,80,90,100].map(v => Math.round(baseAdr * v / 100));
+  const withDisc = [40,50,60,70,80,90,100].map(v => Math.round(newAdr * v / 100));
+
+  charts['disc'] = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets: [
+      { label: 'Без скидки', data: baseline, borderColor: getCSS('--primary'), backgroundColor: getCSS('--primary-bg'), fill: true, tension: 0.3, pointRadius: 3, borderWidth: 2 },
+      { label: 'Со скидкой', data: withDisc, borderColor: getCSS('--rose'), backgroundColor: getCSS('--rose-bg'), fill: true, tension: 0.3, pointRadius: 3, borderWidth: 2, borderDash: [5,3] }
+    ] },
+    options: { ...baseChartOpts(), scales: {
+      x: { grid: { display: false }, ticks: { color: getCSS('--text-muted'), font: { family: 'Manrope', size: 10 } } },
+      y: { grid: { color: getCSS('--divider') }, ticks: { color: getCSS('--text-muted'), font: { family: 'DM Mono', size: 10 }, callback: v => fmt(v) + ' ₽' } }
+    } }
+  });
+}
+
+function updateLtvChart(baseAdr){
+  destroyChart('ltv');
+  destroyChart('ltvcac');
+  const ctxL = document.getElementById('ltvChart');
+  const ctxC = document.getElementById('ltvcacChart');
+  const keys = ['ota','direct','corp','tour'];
+  const labels = keys.map(k => CH[k].label);
+  const ltvData = keys.map(k => Math.round(ltv(k, baseAdr)));
+  const cacData = keys.map(k => Math.round(ltvCac(k, baseAdr)));
+  const colors = keys.map(k => getCSS('--ch-'+k));
+
+  if(ctxL) charts['ltv'] = new Chart(ctxL, {
+    type: 'bar',
+    data: { labels, datasets: [{ label: 'LTV (руб.)', data: ltvData, backgroundColor: colors.map(c=>c+'BB'), borderColor: colors, borderWidth: 2, borderRadius: 6 }] },
+    options: { ...baseChartOpts(), scales: {
+      x: { grid: { display: false }, ticks: { color: getCSS('--text-muted'), font: { family: 'Manrope', size: 10 } } },
+      y: { grid: { color: getCSS('--divider') }, ticks: { color: getCSS('--text-muted'), font: { family: 'DM Mono', size: 10 }, callback: v => fmt(v) + ' ₽' } }
+    }, plugins: { ...baseChartOpts().plugins, legend: { display: false } } }
+  });
+
+  if(ctxC) charts['ltvcac'] = new Chart(ctxC, {
+    type: 'bar',
+    data: { labels, datasets: [{ label: 'LTV/CAC (x)', data: cacData, backgroundColor: colors.map(c=>c+'BB'), borderColor: colors, borderWidth: 2, borderRadius: 6 }] },
+    options: { ...baseChartOpts(), scales: {
+      x: { grid: { display: false }, ticks: { color: getCSS('--text-muted'), font: { family: 'Manrope', size: 10 } } },
+      y: { grid: { color: getCSS('--divider') }, ticks: { color: getCSS('--text-muted'), font: { family: 'DM Mono', size: 10 }, callback: v => v + 'x' } }
+    }, plugins: { ...baseChartOpts().plugins, legend: { display: false } } }
+  });
+}
+
+// ============================================================
+// RECOMMENDATIONS
+// ============================================================
+function updateRecs(revpar, netAdr, monthly, nets, chNets, chPcts, segPcts, baseAdr, occ, stars, saving){
+  const actions = [];
+  let headline = '';
+  let sub = '';
+
+  // Best seg
+  const segRanked = Object.entries(nets).sort((a,b)=>b[1]-a[1]);
+  const bestSeg = segRanked[0][0];
+  const worstSeg = segRanked[segRanked.length-1][0];
+
+  // OTA ratio
+  if(chPcts['ota'] > 40){
+    headline = 'Высокая зависимость от OTA тормозит доходность';
+    sub = `OTA занимает ${chPcts['ota']}% при комиссии 20%. Перевод даже 10% в прямые даст +${fmt(saving * occ * getVal('slRooms') * 30 * 0.10)} руб./мес.`;
+    actions.push(`📉 Снизить долю OTA с ${chPcts['ota']}% до 30–35% за 12 месяцев через программу лояльности и прямой маркетинг`);
+  } else if(chPcts['corp'] < 25){
+    headline = 'Корпоративный канал недоиспользован';
+    sub = `LTV корпоративного клиента: ${fmt(ltv('corp',baseAdr))} руб. — в ${Math.round(ltv('corp',baseAdr)/ltv('ota',baseAdr))}x выше OTA при CAC в 4 раза ниже.`;
+    actions.push(`🏢 Нарастить долю корпоративных с ${chPcts['corp']}% до 35–40% через работу отдела продаж`);
+  } else {
+    headline = 'Микс каналов сбалансирован';
+    sub = `RevPAR ${fmt(revpar)} руб. Фокус — на повышении качества сегментов с высокой чистой доходностью.`;
+  }
+
+  // Segment opportunity
+  if(segPcts[bestSeg] < 25){
+    actions.push(`⬆ Нарастить долю «${SEG[bestSeg].label}» — наивысшая чистая доходность ${fmt(nets[bestSeg])} руб./гостя`);
+  }
+  if(segPcts[worstSeg] > 25){
+    actions.push(`⬇ Рассмотреть снижение доли «${SEG[worstSeg].label}» (${fmt(nets[worstSeg])} руб./гостя) в пользу более доходных сегментов`);
+  }
+
+  // RevPAR benchmark
+  const starBenchmarks = {3: 6000, 4: 10000, 5: 18000};
+  const bench = starBenchmarks[stars] || 10000;
+  if(revpar < bench * 0.85){
+    actions.push(`📊 RevPAR ${fmt(revpar)} руб. ниже ориентира для ${stars}★ (≈${fmt(bench)} руб.). Проверьте загрузку и тарифную стратегию`);
+  } else if(revpar > bench * 1.15){
+    actions.push(`✅ RevPAR ${fmt(revpar)} руб. — выше ориентира для ${stars}★. Убедитесь, что рост устойчив и не за счёт демпинга конкурентов`);
+  }
+
+  // Паритет напоминание
+  actions.push(`⚖ Паритет цен: программа лояльности, пакеты и спецтарифы — законные инструменты стимулирования прямых без нарушения условий OTA`);
+
+  // Potential calc: если сдвинуть 10% с OTA + нарастить лучший сег на 5%
+  const gainOta = saving * occ * getVal('slRooms') * 30 * Math.min(chPcts['ota']/100, 0.10);
+  const gainSeg = (nets[bestSeg] - nets[worstSeg]) * occ * getVal('slRooms') * 30 * 0.05;
+  const totalGain = gainOta + gainSeg;
+
+  setText('recRevpar', fmt(revpar) + ' руб.');
+  setText('recRevparNote', `При загрузке ${Math.round(occ*100)}% и чистом ADR ${fmt(netAdr)} руб.`);
+  setText('recNetAdr', fmt(netAdr) + ' руб.');
+  setText('recNetAdrNote', `Средний ADR после всех комиссий и операционных затрат`);
+  setText('recPotential', '+' + fmt(totalGain) + ' руб./мес.');
+  setText('recPotentialNote', `При сдвиге 10% с OTA на прямые + усилении «${SEG[bestSeg].label}»`);
+  setText('recHeadline', headline);
+  setText('recSub', sub);
+
+  setHTML('recActions', actions.map(a =>
+    `<div class="rec-action"><span class="rec-action-icon">›</span><span>${a}</span></div>`
+  ).join(''));
+}
+
+// ============================================================
+// SCROLL DOTS
+// ============================================================
+const sections = ['intro','hotel','segments','channels','discount','ltv','result'];
+const dots = document.querySelectorAll('.side-dot');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const idx = sections.indexOf(e.target.id);
+      dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(id => { const el = document.getElementById(id); if(el) observer.observe(el); });
+dots.forEach((d,i) => d.addEventListener('click', () => {
+  const el = document.getElementById(sections[i]);
+  if(el) el.scrollIntoView({ behavior: 'smooth' });
+}));
+
+// ============================================================
+// THEME TOGGLE
+// ============================================================
+let currentTheme = 'light';
+document.getElementById('themeToggle').addEventListener('click', () => {
+  currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  setTimeout(() => update(), 50);
+});
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('load', () => update());
+</script>
+</body>
+</html>
